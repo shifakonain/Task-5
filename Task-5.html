@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Responsive card components using Flexbox and CSS Grid">
+    <title>Responsive Component Cards</title>
+    <style>
+        /* Shared CSS Variables for consistency */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-card: #13131a;
+            --bg-card-hover: #1a1a25;
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1aa;
+            --accent: #7c3aed;
+            --accent-hover: #8b5cf6;
+            --success: #10b981;
+            --border: #27272a;
+            --radius: 16px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 20px 25px -5px rgba(124, 58, 237, 0.25);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Reset + Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Container + Grid Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Cards Grid - Mobile first, then Grid via Media Queries */
+        .cards-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: 1fr;
+        }
+
+        /* Base Card Styles */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        /* Subtle Hover Effects */
+        .card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* FIX 1: Keyboard Focus States (For Tab Navigation Users) */
+        .card:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* --- CARD TYPE 1: PROFILE --- */
+        .profile-card {
+            text-align: center;
+            align-items: center;
+        }
+        .profile-avatar {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            margin-bottom: 1rem;
+            background-color: var(--bg-card-hover);
+        }
+        .profile-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .profile-role {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        .profile-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        .social-container {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+        }
+        .social-link {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .social-link:hover, .social-link:focus-visible {
+            background: var(--accent);
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        /* --- CARD TYPE 2: PRODUCT --- */
+        .product-card {
+            padding: 0;
+        }
+        .product-banner {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+            background-color: var(--bg-card-hover);
+        }
+        .product-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .product-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+        .cart-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .cart-btn:hover, .cart-btn:focus-visible {
+            background: var(--accent-hover);
+            outline: none;
+        }
+
+        /* --- CARD TYPE 3: BLOG --- */
+        .blog-card {
+            padding: 0;
+        }
+        .blog-thumb {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            background-color: var(--bg-card-hover);
+        }
+        .blog-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .blog-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .blog-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .blog-excerpt {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        .read-more {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: var(--transition);
+        }
+        .read-more:hover, .read-more:focus-visible {
+            color: var(--accent-hover);
+            gap: 8px;
+            outline: none;
+        }
+
+        /* --- CARD TYPE 4: TESTIMONIAL --- */
+        .stars-row {
+            color: #fbbf24;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: 1px;
+        }
+        .testimonial-quote {
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .client-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: auto;
+        }
+        .client-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: var(--bg-card-hover);
+        }
+        .client-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .client-role {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Media Queries for Grid Layout */
+        @media (min-width: 640px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Responsive Component Cards</h1>
+            <p>Task 5 Dashboard: High-Fidelity UI Blocks Optimized For All Screen Sizes</p>
+        </header>
+
+        <main class="cards-grid">
+
+            <article class="card profile-card" tabindex="0">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="Shifa Headshot Profile" class="profile-avatar">
+                <h2 class="profile-name">Shifa</h2>
+                <p class="profile-role">Lead UI/UX Designer</p>
+                <p class="profile-desc">Crafting clean interactive interfaces across modern mobile web ecosystems seamlessly.</p>
+                <div class="social-container">
+                    <a href="#" class="social-link" aria-label="LinkedIn Profile">LinkedIn</a>
+                    <a href="#" class="social-link" aria-label="Twitter Profile">Twitter</a>
+                </div>
+            </article>
+
+            <article class="card product-card" tabindex="0">
+                <div class="product-banner">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Studio Pro Headphones">
+                </div>
+                <div class="product-body">
+                    <h2 class="product-title">Studio Pro Headphones</h2>
+                    <p class="product-desc">Wireless high-fidelity audio system built with active noise isolation drivers.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$299.00</span>
+                        <button class="cart-btn" type="button">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card blog-card" tabindex="0">
+                <div class="blog-thumb">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400" alt="Web analytics representation">
+                </div>
+                <div class="blog-body">
+                    <h2 class="blog-title">The Future of Web Layouts</h2>
+                    <p class="blog-excerpt">Discover how CSS Grid and subgrids are transforming modern interface development patterns globally.</p>
+                    <a href="#" class="read-more">Read Article <span>&rarr;</span></a>
+                </div>
+            </article>
+
+            <article class="card testimonial-card" tabindex="0">
+                <div>
+                    <div class="stars-row" aria-label="5 star rating">★★★★★</div>
+                    <p class="testimonial-quote">"The component layouts provided are phenomenally structured. Integrating these grids into our system saved us countless hours."</p>
+                </div>
+                <div class="client-meta">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Rohan Verma Avatar" class="client-img">
+                    <div>
+                        <h3 class="client-name">Rohan Verma</h3>
+                        <p class="client-role">Tech Director, InnovateX</p>
+                    </div>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
